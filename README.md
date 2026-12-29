@@ -1,59 +1,36 @@
 # State of Machines
 
-The State of Machines landing page, covering AI policy, safety, security, data centers, and public life.
-
-## Source
-
-`index.html` contains the complete site: HTML, CSS, JavaScript, and inline SVG illustrations. It has no package dependencies, external fonts, or build step.
-
-The page includes About, Blog, Podcast, and Contact sections. Blog previews and the podcast are marked as coming soon. Contact and follow links point to Instagram at @joinbeaker.
+A static site about AI, politics, safety, and public life, hosted at https://stateofmachines.com/.
 
 ## Preview locally
 
-Open `index.html` directly in your browser, or serve this directory:
+From the repository root:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit http://localhost:8000.
+Visit http://localhost:8000/ for the homepage and http://localhost:8000/blog/ for the archive.
 
-## Edit
+## Source and editing
 
-Edit `index.html` in your editor. Styles are in the `<style>` element and interaction code is in the `<script>` element. All artwork is inline SVG.
+- `index.html`: homepage, including featured article cards.
+- `blog/index.html`: archive of articles.
+- `blog/*.html`: individual article pages, body text, sources, and metadata.
+- `assets/site.css`: shared typography, layout, and responsive styles.
+- `assets/site.js`: mobile navigation.
+- Artwork is inline SVG. No package dependencies, build command, or backend is required.
 
-Before using your custom domain, change the `og:url` meta tag from the current ChatGPT Site address to your preferred HTTPS domain.
+### Add an article
 
-## Self-host and connect a domain
+1. Copy an existing article HTML file in `blog/` to a new descriptive filename.
+2. Update its title, meta description, Open Graph tags, canonical URL, topic, reading time, article content and sources.
+3. Add a linked card to `blog/index.html`; add or replace a featured card in `index.html` if desired.
+4. Update related article links where useful. Keep links relative so the pages also work under a GitHub Pages project URL.
+5. Keep the editorial draft label until the article is reviewed. When ready, remove the label from the article and its cards, and add a publication date or byline as appropriate.
 
-1. Serve this directory as a static website, with `index.html` at the document root. No build command or backend is required.
-2. Add your exact domain in your hosting provider's custom domain settings.
-3. At your domain registrar or DNS provider, add the DNS records specified by the host. Use their exact values; do not copy DNS values from a different host.
-4. Enable HTTPS and verify both the root domain and `www` if you want both addresses.
+## Deployment
 
-The current hosted copy is https://state-of-machines.zan-k.chatgpt.site. Deploying this copy elsewhere does not change that publication.
+GitHub Pages serves the repository as a static site. Commit and push changes to the configured publishing branch. The canonical domain is `https://stateofmachines.com/`. Preserve the existing custom domain and DNS configuration when editing the site.
 
-## Publish this repository to GitHub
-
-After extracting the archive, this folder already contains an initialized Git repository and a `main` branch. With GitHub CLI installed and signed in:
-
-```sh
-gh auth login
-gh repo create state-of-machines --private --source=. --remote=origin --push
-```
-
-The command creates a private repository. Use `--public` instead if you want the source public. If that name is already taken in your account, choose a different repository name.
-
-You can also create an empty repository on your Git hosting service and follow its instructions to add the remote and push the existing `main` branch. Do not initialize the remote with another README.
-
-## Restore from the Git bundle
-
-The companion bundle contains the complete committed repository and can be cloned offline:
-
-```sh
-git clone state-of-machines.bundle state-of-machines
-cd state-of-machines
-git remote remove origin
-```
-
-You can then add your own Git host as `origin` and push `main`.
+The original ChatGPT Site is separate from this repository.
