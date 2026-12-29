@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="What changes when AI can take action, and how do we keep those systems accountable?">
+  <meta property="og:title" content="When AI acts on its own. | State of Machines">
+  <meta property="og:description" content="What changes when AI can take action, and how do we keep those systems accountable?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stateofmachines.com/blog/when-ai-acts-on-its-own.html">
+  <link rel="canonical" href="https://stateofmachines.com/blog/when-ai-acts-on-its-own.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>When AI acts on its own. | State of Machines</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="../" aria-label="State of Machines home">State <span>of</span> Machines</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" class="nav-links" aria-label="Main navigation"><a href="../#about">About</a><a href="./" aria-current="page">Blog</a><a href="../#podcast">Podcast</a><a href="../#contact">Contact</a><a class="nav-follow" href="https://www.instagram.com/joinbeaker/" target="_blank" rel="noopener noreferrer">Follow the conversation <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="article-layout">
+  <a class="back-link" href="./"><span aria-hidden="true">←</span> All articles</a>
+  <article>
+    <div class="article-head"><span class="eyebrow red">AI safety &amp; security</span><h1>When AI acts on its own.</h1><p class="article-deck">What changes when AI can take action, and how do we keep those systems accountable?</p><div class="article-meta eyebrow"><span class="draft-label">Editorial draft</span><span>3 min read</span></div></div>
+    <figure class="article-illustration"><svg viewBox="0 0 450 270" role="img" aria-label="Network paths around an AI security boundary"><rect width="450" height="270" fill="#e6d7c5"/><g fill="none" stroke="#bc9c82" stroke-width="1"><path d="M0 45H450M0 90H450M0 135H450M0 180H450M0 225H450M45 0V270M90 0V270M135 0V270M180 0V270M225 0V270M270 0V270M315 0V270M360 0V270M405 0V270"/></g><path d="M172 72L227 48L283 72V137C283 172 227 212 227 212S172 172 172 137Z" fill="#ae3023"/><path d="M190 83L227 67L265 83V134C265 157 227 189 227 189S190 157 190 134Z" fill="none" stroke="#efceb0"/><g stroke="#303c30" fill="none" stroke-width="2"><path d="M0 135H91V88H154M450 135H360V180H299M227 0V32M227 232V270"/><path d="M55 230H127V200H160M405 42H331V65H306"/></g><g fill="#303c30"><circle cx="91" cy="88" r="5"/><circle cx="360" cy="180" r="5"/><circle cx="127" cy="200" r="5"/><circle cx="331" cy="65" r="5"/></g><path d="M217 126H239M228 115V137" stroke="#efceb0" stroke-width="2"/></svg></figure>
+    <div class="article-body">
+      <p>Suppose you ask an AI assistant to arrange a meeting. One system suggests a few times in a chat window. Another checks your calendar, emails a colleague and books a room. The second system can be much more useful. It also has the ability to change things outside the conversation, and those changes can affect people who never agreed to use it.</p>
+      <p>This is one way to understand an AI agent: a system that uses a model to work towards a goal, often by combining several steps and interacting with other software. The term covers a wide range of designs. Some systems operate within tightly constrained workflows; others are given considerable freedom to select their next action. The degree of autonomy matters more than the label.</p>
+      <h2>What the model can do</h2>
+      <p>An agent's ability to act comes from the tools and permissions it is given. A model with access to a read-only calendar can look for free slots. A model that can also send emails can communicate in your name. A system connected to a payment service could initiate transactions, depending on the permissions granted to it.</p>
+      <p>This makes a familiar security issue more consequential. A model may misinterpret an ambiguous instruction, invent information or be influenced by material it encounters while doing its work. Imagine an agent checking a document that contains misleading instructions. It has to treat the document as information, even if the words inside it resemble commands. Otherwise, an outside party may influence how the system uses its tools. This type of risk is commonly called indirect prompt injection.</p>
+      <h2>Design for mistakes</h2>
+      <p>The OWASP AI Agent Security Cheat Sheet describes risks including excessive permissions and prompt injection, along with ways to reduce them. One principle is to limit what each tool can do. A travel assistant may need to compare flight prices; that does not mean it should automatically be able to charge a credit card.</p>
+      <p>A second principle is to enforce important boundaries in the software around the model. If an action requires a human decision, the application should enforce that requirement. It should record enough information to show what was requested, what happened and what authorization existed, while protecting sensitive information in those records.</p>
+      <h2>Who answers for the outcome?</h2>
+      <p>There are different responsibilities in a system like this. The model developer can study how the model behaves under unusual inputs. The company integrating it chooses what the system can reach and how permissions work. The organization deploying it decides which activities it is appropriate to automate. A person harmed by a mistake may need a meaningful way to challenge the result.</p>
+      <p>For higher stakes uses, testing should examine whole workflows and failures, including what happens when a service returns unexpected data or when a person asks the system to stop. A model that performs well in a demonstration can still fail when connected to a complicated workplace.</p>
+      <p>Autonomy is a design choice, and different tasks justify different degrees of it. Before an organization hands a decision to an agent, it should be able to explain what the system is authorized to do, how a mistake can be detected, and who can intervene. Those questions belong in conversations about AI safety well before an incident happens.</p>
+    </div>
+    <aside class="article-sources" aria-labelledby="sources"><h2 id="sources">Sources &amp; further reading</h2><ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">OWASP, AI Agent Security Cheat Sheet</a></li><li><a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">OWASP Gen AI Security Project, Tool Misuse and Exploitation</a></li></ul></aside>
+  </article>
+  <section class="related" aria-labelledby="related"><h2 id="related">Keep reading</h2><a href="who-pays-for-the-ai-boom.html">Who pays for the AI boom? <span aria-hidden="true">↗</span></a><a href="who-gets-to-write-the-rules.html">Who gets to write the rules? <span aria-hidden="true">↗</span></a></section>
+  <div class="article-bottom"><a class="text-link" href="./">Back to the blog <span aria-hidden="true">→</span></a></div>
+</main>
+<footer class="wrap footer"><a class="brand" href="../">State <span>of</span> Machines</a><small>© 2026 State of Machines. A new chapter from Beaker.</small><div class="footer-links"><a href="https://www.instagram.com/joinbeaker/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#main">Back to top ↑</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
