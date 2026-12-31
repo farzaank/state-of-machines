@@ -264,6 +264,23 @@ header {position:sticky; top:0; z-index:20; background:var(--paper); border-bott
   .hero-actions .button {gap:8px}
   .story-footer>span:first-child {letter-spacing:0}
 }
+.hero-copy>h1:first-child {margin-top:0}
+
+/* The six open questions */
+.pillars {border-top:1px solid; padding-top:clamp(28px,3vw,44px); scroll-margin-top:92px}
+.pillars h2 {font-size:clamp(2.375rem,4.1vw,3.75rem)}
+.pillar-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px clamp(24px,2.6vw,38px); margin-top:32px}
+.pillar-grid>div {border-top:1px solid var(--line); padding-top:16px}
+.pillar-grid h3 {font-size:1.625rem}
+.pillar-grid p {margin-top:10px; color:var(--muted); max-width:36ch}
+.about-essay>:last-child {margin-bottom:0}
+.take-part {width:100%}
+.take-part-action {display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:36px}
+.take-part-action p {margin:0; font-size:.875rem}
+.research .launch {color:var(--muted); margin-top:0}
+.research .launch .dot {background:var(--red)}
+@media (max-width:860px) {.pillar-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px) {.pillar-grid {grid-template-columns:minmax(0,1fr); gap:22px}}
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   .story-art svg {transition:none}
