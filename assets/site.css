@@ -38,7 +38,15 @@ a,button {touch-action:manipulation}
   gap:12px;
   font:bold .875rem/1.35 var(--sans);
 }
-.button {background:var(--red); color:white; padding:14px 20px; min-height:50px; justify-content:space-between; gap:24px}
+.button,.nav-follow,.menu-button,.skip {
+  border-radius:999px;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.button {background:var(--red); color:white; padding:13px 22px; min-height:48px; justify-content:center; gap:16px}
+:is(.button,.nav-follow) .external {transition:translate .18s ease}
+@media (hover:hover) {
+  :is(.button,.nav-follow):hover .external {translate:2px -2px}
+}
 .button:hover {background:#8f291e}
 .text-link {position:relative; min-height:44px; white-space:nowrap}
 .text-link::after {content:''; position:absolute; inset:auto 0 6px; border-bottom:1px solid}
@@ -56,9 +64,10 @@ header {position:sticky; top:0; z-index:20; background:var(--paper); border-bott
 .nav-links,.footer-links {display:flex; align-items:center; gap:clamp(20px,2.6vw,38px); font-size:.9375rem}
 .nav-links a:not(.nav-follow),.footer-links a {padding-block:10px}
 .nav-links a:is(:hover,[aria-current]):not(.nav-follow) {color:var(--red); text-decoration:underline; text-underline-offset:6px}
-.nav-follow {border:1px solid var(--ink); padding:11px 16px; justify-content:center}
-.nav-follow:hover,.menu-button[aria-expanded=true] {background:var(--olive)}
-.menu-button {display:none; padding:10px; border:1px solid var(--line); color:inherit; background:none; font:600 .875rem var(--sans); min-height:44px}
+.nav-follow,.menu-button {border:1px solid var(--line); min-height:44px; justify-content:center}
+.nav-follow {padding:10px 18px; white-space:nowrap}
+.nav-follow:hover,.menu-button:is(:hover,[aria-expanded=true]) {background:var(--olive); border-color:var(--muted)}
+.menu-button {display:none; align-items:center; gap:9px; padding:8px 15px; color:inherit; background:none; font:600 .875rem var(--sans); cursor:pointer}
 
 /* Lead illustration and coverage */
 .hero-grid,.pod-grid {display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,4.5vw,70px); align-items:center}
@@ -222,8 +231,9 @@ header {position:sticky; top:0; z-index:20; background:var(--paper); border-bott
 }
 @media (max-width:860px) {
   :root {--header:68px}
-  .menu-button {display:block}
+  .menu-button {display:inline-flex}
   .nav-links {display:none; position:absolute; inset:100% 0 auto; background:var(--paper); padding:12px var(--gutter) 22px; border-bottom:1px solid var(--line); max-height:calc(100dvh - var(--header)); overflow:auto}
+  .nav-follow {align-self:flex-start; margin-top:6px}
   .nav-links.open {display:flex; flex-direction:column; align-items:stretch; gap:6px}
   .hero-grid {grid-template-columns:1fr; gap:30px}
   .hero-copy {width:100%; max-width:600px; margin:auto}
@@ -283,6 +293,7 @@ header {position:sticky; top:0; z-index:20; background:var(--paper); border-bott
 @media (max-width:600px) {.pillar-grid {grid-template-columns:minmax(0,1fr); gap:22px}}
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  .story-art svg {transition:none}
+  .button,.nav-follow,.menu-button,.skip,:is(.button,.nav-follow) .external,.story-art svg {transition:none}
+  :is(.button,.nav-follow):hover .external {translate:none}
   .story:is(:hover,:focus-within) svg {transform:none}
 }
